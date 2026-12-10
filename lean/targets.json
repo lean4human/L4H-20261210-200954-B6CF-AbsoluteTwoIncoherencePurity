@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-200954-B6CF-AbsoluteTwoIncoherencePurity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every natural number $n\\ge 4$ and every absolutely $2$-incoherent density matrix $\\rho\\in\\mathbb{C}^{n\\times n}$, does the purity bound $\\operatorname{Tr}(\\rho^2)\\le 1/(n-1)$ hold? The purity $\\operatorname{Tr}(\\rho^2)$ is the sum of the squares of the eigenvalues of $\\rho$, counted with multiplicity.",
+          "title": "Is the purity bound for absolute 2-incoherence necessary in dimensions four and higher?",
+          "value": "The question tests whether the sufficient criterion from Theorem 7 gives an exact spectral test for absolute $2$-incoherence in every dimension $n\\ge 4$."
+        },
+        "zh": {
+          "statement": "对每个满足 $n\\ge 4$ 的自然数 $n$ 和每个绝对 $2$-非相干的密度矩阵 $\\rho\\in\\mathbb{C}^{n\\times n}$，纯度上界 $\\operatorname{Tr}(\\rho^2)\\le 1/(n-1)$ 是否成立？纯度 $\\operatorname{Tr}(\\rho^2)$ 等于 $\\rho$ 的特征值按重数计的平方和。",
+          "title": "四维及更高维绝对 2-非相干性的纯度上界是否必要？",
+          "value": "这个问题考察定理 7 的充分条件能否在每个维数 $n\\ge 4$ 中仅凭谱就准确判定绝对 $2$-非相干性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Nathaniel Johnston",
+          "Shirin Moein",
+          "Rajesh Pereira",
+          "Sarah Plosker"
+        ],
+        "locator": "§5, third bullet, first two sentences, printed and PDF p. 17. The purity inequality is Theorem 7 in §4.1, p. 14.",
+        "path": "README.md",
+        "prior_credit": "The original authors prove sufficiency and the converse in dimensions two and three in Theorem 7. The fixed Trureturing declaration AbsoluteTwoIncoherencePurityRefutation.result refutes universal necessity with a five-dimensional absolutely 2-incoherent density matrix of purity strictly greater than 1/4.",
+        "revision": "d40c3bce21589d4d5b0bc2414431612ea582ce3a",
+        "sha256": "5e4d2a6a9febe5677436cbe2d8f3ac6d0a7bb674fb3d604b159b2c24fc339250"
+      },
+      "state": "preparing",
+      "target_digest": "9aa5af30ec64f725c4b2714b808f6eb6f9fb6718b4f856dcdc2951660b657fb4"
+    }
+  }
 }
