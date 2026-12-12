@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every natural number $n\\ge 4$ and every absolutely $2$-incoherent density matrix $\\rho\\in\\mathbb{C}^{n\\times n}$",
+      "id": "dimensions-and-matrices",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n → ∀ ρ : Matrix (Fin n) (Fin n) ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A density matrix $\\rho$ is positive semidefinite and has trace one.",
+      "id": "density",
+      "lean_fragment": "(ρ.PosSemidef ∧ ρ.trace = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every unitary matrix $U\\in\\mathbb{C}^{n\\times n}$",
+      "id": "unitary-conjugation",
+      "lean_fragment": "∀ U ∈ Matrix.unitaryGroup (Fin n) ℂ,\n      JMPPAbsoluteTwoIncoherence.IsKIncoherentSum k (U * ρ * star U)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist a finite number $m$ and vectors $v_1,\\ldots,v_m\\in\\mathbb{C}^n$, each with at most two nonzero coordinates in the standard basis, such that $U\\rho U^*=\\sum_{j=1}^m v_jv_j^*$",
+      "id": "finite-sparse-outer-products",
+      "lean_fragment": "∃ (m : ℕ) (v : Fin m → Fin n → ℂ), (∀ j, JMPPAbsoluteTwoIncoherence.IsKSparse k (v j)) ∧\n    X = ∑ j, vecMulVec (v j) (star (v j))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "each with at most two nonzero coordinates in the standard basis",
+      "id": "support-bound",
+      "lean_fragment": "(Finset.univ.filter fun i => v i ≠ 0).card ≤ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does the purity bound $\\operatorname{Tr}(\\rho^2)\\le 1/(n-1)$ hold? The purity $\\operatorname{Tr}(\\rho^2)$ is the sum of the squares of the eigenvalues of $\\rho$, counted with multiplicity.",
+      "id": "necessity-and-purity",
+      "lean_fragment": "JMPPAbsoluteTwoIncoherence.IsAbsolutelyKIncoherent 2 ρ →\n      (ρ * ρ).trace.re ≤ 1 / ((n : ℝ) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05785b24ab964d62854ec986549ab6bd6201a641",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target makes the necessity direction explicit. It states that every absolutely two-incoherent complex density matrix in a natural dimension of at least four has purity at most the reciprocal of the difference between its dimension and one.",
+      "credit": "Nathaniel Johnston, Shirin Moein, Rajesh Pereira and Sarah Plosker posed the open question in Section Five of their 2022 paper. Trureturing subsequently refuted the universal claim with a five-dimensional counterexample.",
+      "motivation": "Theorem Seven gives a sufficient purity bound for absolute two-incoherence and establishes necessity in dimensions two and three. The authors ask whether that bound is necessary in every dimension from four onward.",
+      "statement": "For every natural number $n\\ge 4$ and every absolutely $2$-incoherent density matrix $\\rho\\in\\mathbb{C}^{n\\times n}$, does the purity bound $\\operatorname{Tr}(\\rho^2)\\le 1/(n-1)$ hold? The purity $\\operatorname{Tr}(\\rho^2)$ is the sum of the squares of the eigenvalues of $\\rho$, counted with multiplicity.",
+      "title": "Is the purity bound for absolute 2-incoherence necessary in dimensions four and higher?"
+    },
+    "zh": {
+      "contribution": "冻结命题明确写出必要性方向。它断言，在每个至少为四的自然数维数中，每个绝对二非相干复密度矩阵的纯度都至多为该维数减一的倒数。",
+      "credit": "Nathaniel Johnston、Shirin Moein、Rajesh Pereira 和 Sarah Plosker 在二〇二二年论文第五节提出原问。Trureturing 随后用一个五维反例否证该全称命题。",
+      "motivation": "定理七给出绝对二非相干性的纯度充分条件，并证明该条件在二维和三维也有必要。原作者问在四维及更高的每个维数中，这一纯度上界是否仍然必要。",
+      "statement": "对每个满足 $n\\ge 4$ 的自然数 $n$ 和每个绝对 $2$-非相干的密度矩阵 $\\rho\\in\\mathbb{C}^{n\\times n}$，纯度上界 $\\operatorname{Tr}(\\rho^2)\\le 1/(n-1)$ 是否成立？纯度 $\\operatorname{Tr}(\\rho^2)$ 等于 $\\rho$ 的特征值按重数计的平方和。",
+      "title": "四维及更高维绝对 2-非相干性的纯度上界是否必要？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-200954-B6CF-AbsoluteTwoIncoherencePurity",
+  "review_scope": {
+    "boundary_cases": "Four is included and the denominator is positive. The support bound and purity bound both allow equality.",
+    "correspondence": {
+      "conclusion": "The proposed necessary condition bounds the purity by the reciprocal of the difference between the dimension and one, with equality included.",
+      "correspondence": "Finite matrix and vector indexing preserves the complex dimensions, and the unitary group and conjugate transpose preserve the orbit. Hermitian spectral decomposition identifies the paper’s eigenvalue expression with the real trace of the matrix square.",
+      "definitions": "Section Two and subsection Two point One define density matrices, conjugate transpose and sparse outer product decompositions. Definition Three gives the absolute condition on the entire unitary orbit.",
+      "hypotheses": "The dimension is a natural number at least four. The state is a complex square positive semidefinite matrix of trace one whose every unitary conjugate admits the finite support-two decomposition.",
+      "reviewer": "site-review-W1N7supBer1GLgM3VerufthGygPX4QW9jqq4tWbDJPc",
+      "scope": "The universal necessity question includes the four-dimensional case and all higher dimensions. The five-dimensional counterexample refutes the whole statement. The separately recorded four-dimensional question remains unresolved in the supplied evidence.",
+      "source_statement": "Johnston, Moein, Pereira and Plosker ask in the first two sentences of Section Five, item three, page seventeen, whether the bound in Theorem Seven is necessary in dimension four or higher."
+    },
+    "dependencies": "The frozen target uses Mathlib finite sums, sparse coordinate counting, positive semidefiniteness, the unitary group and matrix trace. The proof submission references the fixed upstream refutation separately.",
+    "domains": "The domain uses natural dimensions and complex matrices and vectors, with real purity and real division.",
+    "nonvacuity": "In each included dimension the normalized identity is a density matrix fixed by unitary conjugation and is a sum of outer products of scaled basis vectors.",
+    "preparer": "site-publication-05785b24ab964d62854ec986549ab6bd6201a641",
+    "reviewer": "site-review-W1N7supBer1GLgM3VerufthGygPX4QW9jqq4tWbDJPc",
+    "source_sha256": "72f0fb932a5a6340fdfba85e12404d7bf47d823a3724469c57e17cbf5a956707",
+    "target_digest": "9aa5af30ec64f725c4b2714b808f6eb6f9fb6718b4f856dcdc2951660b657fb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Shirin Moein",
+      "Rajesh Pereira",
+      "Sarah Plosker"
+    ],
+    "locator": "Section Five, third item, first two sentences, printed and PDF page 17. The purity bound is stated in Section Four, subsection one, Theorem Seven, page 14.",
+    "path": "README.md",
+    "prior_credit": "In Theorem Seven the original authors establish sufficiency and prove necessity in dimensions two and three. The fixed Trureturing refutation gives a five-dimensional absolutely two-incoherent density matrix with purity strictly greater than one quarter, disproving the claim of necessity in all dimensions from four onward.",
+    "revision": "05785b24ab964d62854ec986549ab6bd6201a641",
+    "sha256": "72f0fb932a5a6340fdfba85e12404d7bf47d823a3724469c57e17cbf5a956707"
+  },
+  "source_digest": "72f0fb932a5a6340fdfba85e12404d7bf47d823a3724469c57e17cbf5a956707",
+  "sources": {
+    "README.md": {
+      "sha256": "72f0fb932a5a6340fdfba85e12404d7bf47d823a3724469c57e17cbf5a956707"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexOrder\n\n/-- A vector with at most `k` nonzero coordinates. -/\nnoncomputable def JMPPAbsoluteTwoIncoherence.IsKSparse {n : ℕ} (k : ℕ)\n    (v : Fin n → ℂ) : Prop :=\n  (Finset.univ.filter fun i => v i ≠ 0).card ≤ k\n\n/-- A finite sum of outer products of vectors with support size at most `k`. -/\ndef JMPPAbsoluteTwoIncoherence.IsKIncoherentSum {n : ℕ} (k : ℕ)\n    (X : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  ∃ (m : ℕ) (v : Fin m → Fin n → ℂ), (∀ j, JMPPAbsoluteTwoIncoherence.IsKSparse k (v j)) ∧\n    X = ∑ j, vecMulVec (v j) (star (v j))\n\n/-- A density matrix all of whose unitary conjugates are `k`-incoherent. -/\ndef JMPPAbsoluteTwoIncoherence.IsAbsolutelyKIncoherent {n : ℕ} (k : ℕ)\n    (ρ : Matrix (Fin n) (Fin n) ℂ) : Prop :=\n  (ρ.PosSemidef ∧ ρ.trace = 1) ∧\n    ∀ U ∈ Matrix.unitaryGroup (Fin n) ℂ,\n      JMPPAbsoluteTwoIncoherence.IsKIncoherentSum k (U * ρ * star U)\n\n/-- Necessity of the purity bound from Theorem 7 in every dimension at least four. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ ρ : Matrix (Fin n) (Fin n) ℂ,\n    JMPPAbsoluteTwoIncoherence.IsAbsolutelyKIncoherent 2 ρ →\n      (ρ * ρ).trace.re ≤ 1 / ((n : ℝ) - 1)\n",
+    "state": "preparing",
+    "target_digest": "9aa5af30ec64f725c4b2714b808f6eb6f9fb6718b4f856dcdc2951660b657fb4"
+  },
+  "target_id": "proposition"
+}
