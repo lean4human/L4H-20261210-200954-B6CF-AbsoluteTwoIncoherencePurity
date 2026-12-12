@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inequality on the natural dimension includes four, with every larger natural dimension also admitted.",
+      "clause": "dimensions-and-matrices",
+      "conclusion": "The purity necessity question is posed uniformly over the matrices in every allowed dimension.",
+      "definitions": "Matrices indexed by Fin n on both axes have the complex square matrix domain used in Section Two.",
+      "dependencies": "The matrix domain uses Mathlib finite index types and the complex numbers.",
+      "hypotheses": "The dimension guard and the absolute two-incoherence assumption apply to each complex matrix under consideration.",
+      "nonvacuity": "Dimension four is admissible, and normalized identity matrices provide absolutely two-incoherent instances.",
+      "quantifiers": "The natural dimension is universally quantified before the universally quantified density matrix in that dimension.",
+      "scope_and_credit": "Section Five, item three, from Johnston, Moein, Pereira and Plosker supplies the range four or higher.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Trace one excludes the zero matrix while positive semidefiniteness allows states with zero eigenvalues.",
+      "clause": "density",
+      "conclusion": "These conditions fix the density domain on which the stated purity bound is tested.",
+      "definitions": "Section Two defines a complex density matrix by positive semidefiniteness and trace one.",
+      "dependencies": "The clause uses Mathlib matrix positive semidefiniteness and matrix trace.",
+      "hypotheses": "Mathlib positive semidefiniteness includes Hermiticity, and the complex trace is required to equal one.",
+      "nonvacuity": "The identity divided by its dimension is positive semidefinite with trace one in each admitted dimension.",
+      "quantifiers": "The conjunction applies to the same density matrix already universally quantified in the target.",
+      "scope_and_credit": "The density definition is taken from the original authors on printed page three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity unitary includes the original state among the required conjugates.",
+      "clause": "unitary-conjugation",
+      "conclusion": "Definition Three requires a sparsity level decomposition for every state in the unitary orbit.",
+      "definitions": "The product with the matrix star is conjugation by the unitary and its conjugate transpose.",
+      "dependencies": "The clause uses the Mathlib matrix unitary group, matrix multiplication and the matrix star.",
+      "hypotheses": "The density conditions apply to the underlying state. The orbit condition applies to each unitary conjugate.",
+      "nonvacuity": "The normalized identity is fixed by every unitary and has the required standard basis decomposition.",
+      "quantifiers": "Every complex unitary matrix is included. The decomposition is existential after the choice of unitary.",
+      "scope_and_credit": "This is Definition Three from Section Four, specialized to two at the use site in the target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The indexing includes a syntactically empty sum, which would give the zero matrix and cannot decompose a trace-one conjugate.",
+      "clause": "finite-sparse-outer-products",
+      "conclusion": "The matrix equality gives exactly the decomposition from Section Two point One.",
+      "definitions": "The finite sum of vector outer products places each vector beside its coordinatewise conjugate to implement its conjugate transpose.",
+      "dependencies": "The clause uses finite index types, the finite sum, the vector star and Mathlib outer products.",
+      "hypotheses": "The sum represents the chosen unitary conjugate. The sparse summands can vary with that unitary.",
+      "nonvacuity": "Scaled coordinate basis vectors yield such a finite sum for the normalized identity matrix.",
+      "quantifiers": "For each conjugate there exists a finite length and a family of vectors whose members all satisfy the support bound.",
+      "scope_and_credit": "Section Two point One supplies the finite outer product definition and places no separate normalization condition on the summand vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Support sizes zero, one and two are permitted and the equality case at two is included.",
+      "clause": "support-bound",
+      "conclusion": "The cardinality inequality implements the at-most-two count.",
+      "definitions": "Filtering all coordinate indices by nonzero value gives the support in the standard basis.",
+      "dependencies": "Mathlib finite set filtering and cardinality express the finite coordinate count.",
+      "hypotheses": "Each summand inherits the support requirement, with the ambient sparsity parameter fixed to two in the target.",
+      "nonvacuity": "A coordinate basis vector has support of size one, which meets the required bound.",
+      "quantifiers": "Every vector in the finite family is tested over the finite set of coordinates of its ambient dimension.",
+      "scope_and_credit": "Section Two point One defines incoherence by the maximum support size of the summand vectors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The denominator is positive from dimension four onward. The upper bounds in dimensions four and five are one third and one quarter.",
+      "clause": "necessity-and-purity",
+      "conclusion": "The consequent is an inclusive upper bound with denominator equal to the dimension minus one in the real numbers.",
+      "definitions": "Positive semidefiniteness gives a Hermitian matrix, so the spectral theorem identifies the real trace of its square with the sum of squared eigenvalues counted with multiplicity.",
+      "dependencies": "The conclusion uses Mathlib matrix multiplication, trace, the real part of a complex number and real division.",
+      "hypotheses": "The antecedent is absolute two-incoherence, including the density conditions and the entire unitary orbit condition.",
+      "nonvacuity": "The normalized identity has purity equal to the reciprocal of the dimension and falls inside the bound in every allowed dimension.",
+      "quantifiers": "For every dimension and state in the preceding quantifiers, absolute two-incoherence implies the bound.",
+      "scope_and_credit": "Theorem Seven supplies the bound and its sufficient direction. Section Five asks for necessity beyond the proved dimensions, and the fixed subsequent refutation uses a five-dimensional state.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5982622d144a48a1c2b1038dfeb384dc4e5fde6df67c0a618bdeef52e389907c",
+  "repository": "lean4human/L4H-20261210-200954-B6CF-AbsoluteTwoIncoherencePurity",
+  "reviewer_operation": "site-review-W1N7supBer1GLgM3VerufthGygPX4QW9jqq4tWbDJPc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original question is anchored to the first two sentences of Section Five, item three, and Theorem Seven identifies its exact bound. The review accounts for the dimension range, the density domain, all unitary conjugates, the finite sparse decomposition and the inclusive purity bound. The separate conjecture about Theorem Two and the independent four-dimensional question have their own source coordinates.",
+  "source_digest": "72f0fb932a5a6340fdfba85e12404d7bf47d823a3724469c57e17cbf5a956707",
+  "target_id": "proposition"
+}

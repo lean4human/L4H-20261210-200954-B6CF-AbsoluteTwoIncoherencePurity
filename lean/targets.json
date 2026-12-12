@@ -24,6 +24,30 @@
           "value": "这个问题考察定理七的充分条件能否仅凭谱在四维及更高维准确判定绝对二非相干性。"
         }
       },
+      "review": {
+        "boundary_cases": "Four is included and the denominator is positive. The support bound and purity bound both allow equality.",
+        "correspondence": {
+          "conclusion": "The proposed necessary condition bounds the purity by the reciprocal of the difference between the dimension and one, with equality included.",
+          "correspondence": "Finite matrix and vector indexing preserves the complex dimensions, and the unitary group and conjugate transpose preserve the orbit. Hermitian spectral decomposition identifies the paper’s eigenvalue expression with the real trace of the matrix square.",
+          "definitions": "Section Two and subsection Two point One define density matrices, conjugate transpose and sparse outer product decompositions. Definition Three gives the absolute condition on the entire unitary orbit.",
+          "hypotheses": "The dimension is a natural number at least four. The state is a complex square positive semidefinite matrix of trace one whose every unitary conjugate admits the finite support-two decomposition.",
+          "reviewer": "site-review-W1N7supBer1GLgM3VerufthGygPX4QW9jqq4tWbDJPc",
+          "scope": "The universal necessity question includes the four-dimensional case and all higher dimensions. The five-dimensional counterexample refutes the whole statement. The separately recorded four-dimensional question remains unresolved in the supplied evidence.",
+          "source_statement": "Johnston, Moein, Pereira and Plosker ask in the first two sentences of Section Five, item three, page seventeen, whether the bound in Theorem Seven is necessary in dimension four or higher."
+        },
+        "dependencies": "The frozen target uses Mathlib finite sums, sparse coordinate counting, positive semidefiniteness, the unitary group and matrix trace. The proof submission references the fixed upstream refutation separately.",
+        "domains": "The domain uses natural dimensions and complex matrices and vectors, with real purity and real division.",
+        "evidence": {
+          "audit_sha256": "def2da705ce1383014ea90007f52b253408e7026c9267307dfb0770e36c00fa1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5982622d144a48a1c2b1038dfeb384dc4e5fde6df67c0a618bdeef52e389907c"
+        },
+        "nonvacuity": "In each included dimension the normalized identity is a density matrix fixed by unitary conjugation and is a sum of outer products of scaled basis vectors.",
+        "preparer": "site-publication-05785b24ab964d62854ec986549ab6bd6201a641",
+        "reviewer": "site-review-W1N7supBer1GLgM3VerufthGygPX4QW9jqq4tWbDJPc",
+        "source_sha256": "72f0fb932a5a6340fdfba85e12404d7bf47d823a3724469c57e17cbf5a956707",
+        "target_digest": "9aa5af30ec64f725c4b2714b808f6eb6f9fb6718b4f856dcdc2951660b657fb4"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -37,7 +61,7 @@
         "revision": "05785b24ab964d62854ec986549ab6bd6201a641",
         "sha256": "72f0fb932a5a6340fdfba85e12404d7bf47d823a3724469c57e17cbf5a956707"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9aa5af30ec64f725c4b2714b808f6eb6f9fb6718b4f856dcdc2951660b657fb4"
     }
   }
